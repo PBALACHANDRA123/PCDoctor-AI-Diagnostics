@@ -1,0 +1,8 @@
+test_detection (test_app.Tests.test_detection) ... ok
+test_reproducible (test_app.Tests.test_reproducible) ... ok
+test_shape (test_app.Tests.test_shape) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.094s
+
+OK

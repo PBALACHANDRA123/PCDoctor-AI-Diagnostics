@@ -1,0 +1,6 @@
+{
+  "normal_specificity": 0.972,
+  "fault_recall": 1,
+  "samples": 1000,
+  "data": "synthetic; CPU temperature, GPU temperature, disk latency"
+}
