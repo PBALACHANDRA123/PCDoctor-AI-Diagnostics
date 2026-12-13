@@ -15,16 +15,26 @@ def summarize(readings):
                      "note":tip if value>=90 else "Below 90% at sampling time."}
     return report
 
+def hottest(psutil):
+    try:
+        groups=psutil.sensors_temperatures()
+        return max((x.current for entries in groups.values() for x in entries
+                    if isinstance(x.current,(float,int)) and math.isfinite(x.current)), default=None)
+    except (AttributeError,NotImplementedError,OSError):
+        return None
+
 def snapshot():
     import psutil
     drive=shutil.disk_usage(Path(sys.prefix).anchor or os.sep)
-    return summarize(dict(cpu=psutil.cpu_percent(interval=1),
+    report=summarize(dict(cpu=psutil.cpu_percent(interval=1),
                           memory=psutil.virtual_memory().percent,
                           disk=100*drive.used/drive.total))
+    report["temperature_c"]=hottest(psutil)
+    return report
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--consent",action="store_true",help="Read CPU, RAM and disk percentages once")
+    parser.add_argument("--consent",action="store_true",help="Read CPU, RAM, disk usage and available temperatures once")
     if not parser.parse_args().consent:
         parser.error("Use --consent to read metrics locally")
     print(json.dumps(snapshot(),indent=2))

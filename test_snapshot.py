@@ -17,3 +17,12 @@ class SnapshotTests(unittest.TestCase):
 for metric in ["cpu","disk","memory"]:
     for i,x in enumerate([-1,0,1,50,89,89.99,90,99,100,101]):
         setattr(SnapshotTests,f"test_{metric}_{i}",scenario(metric,x))
+
+class Temperature(unittest.TestCase):
+    def test_no_sensor(self):
+        from pcdoctor import hottest
+        self.assertIsNone(hottest(object()))
+    def test_highest(self):
+        from pcdoctor import hottest
+        from types import SimpleNamespace as N
+        self.assertEqual(hottest(N(sensors_temperatures=lambda:{"cpu":[N(current=40),N(current=51)]})),51)

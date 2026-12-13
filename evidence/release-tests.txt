@@ -1,0 +1,40 @@
+test_detection (test_app.Tests.test_detection) ... ok
+test_reproducible (test_app.Tests.test_reproducible) ... ok
+test_shape (test_app.Tests.test_shape) ... ok
+test_cpu_0 (test_snapshot.SnapshotTests.test_cpu_0) ... ok
+test_cpu_1 (test_snapshot.SnapshotTests.test_cpu_1) ... ok
+test_cpu_2 (test_snapshot.SnapshotTests.test_cpu_2) ... ok
+test_cpu_3 (test_snapshot.SnapshotTests.test_cpu_3) ... ok
+test_cpu_4 (test_snapshot.SnapshotTests.test_cpu_4) ... ok
+test_cpu_5 (test_snapshot.SnapshotTests.test_cpu_5) ... ok
+test_cpu_6 (test_snapshot.SnapshotTests.test_cpu_6) ... ok
+test_cpu_7 (test_snapshot.SnapshotTests.test_cpu_7) ... ok
+test_cpu_8 (test_snapshot.SnapshotTests.test_cpu_8) ... ok
+test_cpu_9 (test_snapshot.SnapshotTests.test_cpu_9) ... ok
+test_disk_0 (test_snapshot.SnapshotTests.test_disk_0) ... ok
+test_disk_1 (test_snapshot.SnapshotTests.test_disk_1) ... ok
+test_disk_2 (test_snapshot.SnapshotTests.test_disk_2) ... ok
+test_disk_3 (test_snapshot.SnapshotTests.test_disk_3) ... ok
+test_disk_4 (test_snapshot.SnapshotTests.test_disk_4) ... ok
+test_disk_5 (test_snapshot.SnapshotTests.test_disk_5) ... ok
+test_disk_6 (test_snapshot.SnapshotTests.test_disk_6) ... ok
+test_disk_7 (test_snapshot.SnapshotTests.test_disk_7) ... ok
+test_disk_8 (test_snapshot.SnapshotTests.test_disk_8) ... ok
+test_disk_9 (test_snapshot.SnapshotTests.test_disk_9) ... ok
+test_memory_0 (test_snapshot.SnapshotTests.test_memory_0) ... ok
+test_memory_1 (test_snapshot.SnapshotTests.test_memory_1) ... ok
+test_memory_2 (test_snapshot.SnapshotTests.test_memory_2) ... ok
+test_memory_3 (test_snapshot.SnapshotTests.test_memory_3) ... ok
+test_memory_4 (test_snapshot.SnapshotTests.test_memory_4) ... ok
+test_memory_5 (test_snapshot.SnapshotTests.test_memory_5) ... ok
+test_memory_6 (test_snapshot.SnapshotTests.test_memory_6) ... ok
+test_memory_7 (test_snapshot.SnapshotTests.test_memory_7) ... ok
+test_memory_8 (test_snapshot.SnapshotTests.test_memory_8) ... ok
+test_memory_9 (test_snapshot.SnapshotTests.test_memory_9) ... ok
+test_highest (test_snapshot.Temperature.test_highest) ... ok
+test_no_sensor (test_snapshot.Temperature.test_no_sensor) ... ok
+
+----------------------------------------------------------------------
+Ran 35 tests in 0.153s
+
+OK

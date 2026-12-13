@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "balu-pcdoctor"
-version = "0.1.0"
+version = "0.2.0"
 requires-python = ">=3.10"
 dependencies = ["psutil>=5.9,<8"]
 
@@ -12,4 +12,7 @@ dependencies = ["psutil>=5.9,<8"]
 pcdoctor = "pcdoctor:main"
 
 [tool.setuptools]
-py-modules = ["pcdoctor"]
+py-modules = ["pcdoctor", "desktop"]
+
+[project.gui-scripts]
+pcdoctor-gui = "desktop:main"
