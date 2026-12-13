@@ -1,0 +1,17 @@
+{
+  "cpu": {
+    "percent": 0.7,
+    "review": false,
+    "note": "Below 90% at sampling time."
+  },
+  "memory": {
+    "percent": 22.9,
+    "review": false,
+    "note": "Below 90% at sampling time."
+  },
+  "disk": {
+    "percent": 0.03,
+    "review": false,
+    "note": "Below 90% at sampling time."
+  }
+}

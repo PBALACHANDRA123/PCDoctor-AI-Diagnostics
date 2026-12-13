@@ -18,7 +18,7 @@ flowchart LR
  C --> D[Evaluation]
 ```
 ## Evidence
-See benchmark.json and test-results.txt. Local tests only; Docker and hosted CI not executed.
+See benchmark.json and test-results.txt. See the separate local snapshot command below. Docker and hosted CI require independent verification.
 
 ## 日本語
 個人学習用のプロトタイプです。実行方法は上記の通りです。実機での検証は行っていません。テスト結果と評価結果は同梱ファイルを参照してください。
@@ -26,3 +26,9 @@ See benchmark.json and test-results.txt. Local tests only; Docker and hosted CI 
 ## Interactive sample
 
 [Run in the browser](https://pbalachandra123.github.io/demos.html?project=PCDoctor-AI-Diagnostics) · [Watch a sample run](https://pbalachandra123.github.io/clips/PCDoctor-AI-Diagnostics.mp4)
+
+## Local read-only command
+
+Install from this repository with `python -m pip install .` and run `pcdoctor --consent`. This separate console command samples CPU, memory and system volume usage once. It prints JSON locally. Values at or above 90% trigger review. It makes no repairs. Disk usage does not measure disk health. Virtual machines and containers may expose host-level metrics.
+
+The [Linux sample](evidence/linux.json) and [tests](evidence/checks.txt) cover one execution environment and 30 threshold cases. Windows and physical hardware validation remain open. The synthetic anomaly model is separate.
