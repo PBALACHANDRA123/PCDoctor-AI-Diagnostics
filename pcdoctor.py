@@ -32,11 +32,27 @@ def snapshot():
     report["temperature_c"]=hottest(psutil)
     return report
 
-def main():
-    parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--consent",action="store_true",help="Read CPU, RAM, disk usage and available temperatures once")
-    if not parser.parse_args().consent:
-        parser.error("Use --consent to read metrics locally")
-    print(json.dumps(snapshot(),indent=2))
+def main(argv=None):
+    parser=argparse.ArgumentParser(prog="pcdoctor",description=__doc__)
+    parser.add_argument("--consent",action="store_true",
+                        help="Read CPU, RAM, disk usage and available temperatures once")
+    parser.add_argument("--output",metavar="FILE",help="Write the JSON report to FILE instead of stdout")
+    parser.add_argument("--version",action="version",version="pcdoctor 0.3.0")
+    args=parser.parse_args(argv)
+    if not args.consent:
+        parser.error("Use --consent to read metrics locally. Nothing is read without it.")
+    try:
+        report=snapshot()
+    except ModuleNotFoundError as error:
+        if "psutil" in str(error):
+            print("psutil is required: python -m pip install 'psutil>=5.9,<8'",file=sys.stderr)
+            raise SystemExit(2)
+        raise
+    payload=json.dumps(report,indent=2)
+    if args.output:
+        Path(args.output).write_text(payload+"\n",encoding="utf-8")
+        print(f"wrote {args.output}")
+    else:
+        print(payload)
 if __name__=="__main__":
     main()

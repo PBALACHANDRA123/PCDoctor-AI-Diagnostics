@@ -4,9 +4,12 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "balu-pcdoctor"
-version = "0.2.0"
+version = "0.3.0"
 requires-python = ">=3.10"
 dependencies = ["psutil>=5.9,<8"]
+description = "Read CPU, RAM, disk and temperature once, with consent, and print a plain-language report."
+readme = "README.md"
+license = {text = "MIT"}
 
 [project.scripts]
 pcdoctor = "pcdoctor:main"
